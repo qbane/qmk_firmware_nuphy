@@ -1,36 +1,124 @@
-# Quantum Mechanical Keyboard Firmware
+# NuPhy Air75 V2 Custom QMK Firmware
 
-[![Current Version](https://img.shields.io/github/tag/qmk/qmk_firmware.svg)](https://github.com/qmk/qmk_firmware/tags)
-[![Discord](https://img.shields.io/discord/440868230475677696.svg)](https://discord.gg/Uq7gcHh)
-[![Docs Status](https://img.shields.io/badge/docs-ready-orange.svg)](https://docs.qmk.fm)
-[![GitHub contributors](https://img.shields.io/github/contributors/qmk/qmk_firmware.svg)](https://github.com/qmk/qmk_firmware/pulse/monthly)
-[![GitHub forks](https://img.shields.io/github/forks/qmk/qmk_firmware.svg?style=social&label=Fork)](https://github.com/qmk/qmk_firmware/)
+> **[Русская версия / Russian Version](README_RU.md)**
 
-This is a keyboard firmware based on the [tmk\_keyboard firmware](https://github.com/tmk/tmk_keyboard) with some useful features for Atmel AVR and ARM controllers, and more specifically, the [OLKB product line](https://olkb.com), the [ErgoDox EZ](https://ergodox-ez.com) keyboard, and the Clueboard product line.
+---
+
+## ⚠️ DISCLAIMER / WARNING ⚠️
+
+**THIS IS AN EXTREMELY EXPERIMENTAL PROJECT!**
+
+**USE AT YOUR OWN RISK!** THE AUTHORS AND CONTRIBUTORS OF THIS FIRMWARE ARE NOT RESPONSIBLE FOR ANY DAMAGE TO YOUR KEYBOARD, COMPUTER, OR ANY OTHER EQUIPMENT. THIS INCLUDES BUT IS NOT LIMITED TO:
+
+- BRICKED OR NON-FUNCTIONAL KEYBOARD
+- VOIDED WARRANTY
+- DATA LOSS
+- HARDWARE DAMAGE
+- ANY OTHER DIRECT OR INDIRECT DAMAGES
+
+**BY FLASHING THIS FIRMWARE, YOU ACKNOWLEDGE THAT:**
+1. YOU UNDERSTAND THE RISKS INVOLVED
+2. YOU HAVE READ AND UNDERSTOOD THE DOCUMENTATION
+3. YOU ACCEPT FULL RESPONSIBILITY FOR ANY CONSEQUENCES
+4. YOU HAVE A BACKUP PLAN IF SOMETHING GOES WRONG
+
+**THIS FIRMWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND.**
+
+---
+
+## About
+
+Custom QMK firmware for **NuPhy Air75 V2** keyboard with extended features:
+
+- **Tap Dance support** — single keys perform multiple actions based on tap count
+- **VIAL support** — configure Tap Dance directly in GUI (no recompilation needed!)
+- **Bug fixes and improvements** from community
+
+Based on [jincao1's fork](https://github.com/jincao1/qmk_firmware) with sleep fixes and enhancements.
+
+## Features
+
+### Tap Dance
+
+| Key | Single Tap | Double Tap | Hold |
+|-----|------------|------------|------|
+| ESC | Escape | Caps Lock | Escape |
+| Shift | — | Caps Lock | Shift |
+| ` | ` | ~ | ` |
+| ' | ' | " | ' |
+| [ ] | [ ] | { } | [ ] |
+| - = | - = | _ + | - = |
+| ; | ; | : | ; |
+| / \ | / \ | ? \| | / \ |
+
+**Special (Fn layer):**
+| Key | Single Tap | Double Tap | Triple Tap |
+|-----|------------|------------|------------|
+| Fn+P | Copy | Paste | Cut |
+| Fn+U | Undo | Redo | — |
+
+## Available Keymaps
+
+### 1. VIAL (Recommended)
+
+Full GUI configuration of Tap Dance, Combos, and Key Overrides.
+
+```bash
+make nuphy/air75_v2/ansi:vial
+```
+
+After flashing:
+1. Download VIAL: https://get.vial.today
+2. Connect keyboard
+3. Unlock: Hold **ESC + Enter** for 3 seconds
+4. Go to "Tap Dance" tab and configure!
+
+### 2. tap_dance (Hardcoded)
+
+Same features but configured in code.
+
+```bash
+make nuphy/air75_v2/ansi:tap_dance
+```
+
+### 3. via (Stock)
+
+Original VIA keymap without Tap Dance.
+
+```bash
+make nuphy/air75_v2/ansi:via
+```
+
+## Building
+
+1. Set up QMK environment: https://docs.qmk.fm/#/newbs_getting_started
+2. Build:
+   ```bash
+   make nuphy/air75_v2/ansi:vial
+   ```
+3. Flash:
+   ```bash
+   make nuphy/air75_v2/ansi:vial:flash
+   ```
+
+## Entering Bootloader
+
+- **Bootmagic**: Hold ESC and plug in the keyboard
+- **Hardware**: Remove Caps Lock keycap, hold the button beneath, plug in keyboard
 
 ## Documentation
 
-* [See the official documentation on docs.qmk.fm](https://docs.qmk.fm)
+- [Keyboard documentation](keyboards/nuphy/air75_v2/ansi/readme.md)
+- [Customizations & Fixes](keyboards/nuphy/air75_v2/ansi/customizations.md)
+- [VIAL keymap guide](keyboards/nuphy/air75_v2/ansi/keymaps/vial/readme.md)
+- [Tap Dance keymap guide](keyboards/nuphy/air75_v2/ansi/keymaps/tap_dance/readme.md)
 
-The docs are powered by [Docsify](https://docsify.js.org/) and hosted on [GitHub](/docs/). They are also viewable offline; see [Previewing the Documentation](https://docs.qmk.fm/#/contributing?id=previewing-the-documentation) for more details.
+## Credits
 
-You can request changes by making a fork and opening a [pull request](https://github.com/qmk/qmk_firmware/pulls), or by clicking the "Edit this page" link at the bottom of any page.
+- Original QMK firmware: https://github.com/qmk/qmk_firmware
+- NuPhy Air75 V2 support: [jincao1](https://github.com/jincao1)
+- VIAL project: https://get.vial.today
 
-## Supported Keyboards
+## License
 
-* [Planck](/keyboards/planck/)
-* [Preonic](/keyboards/preonic/)
-* [ErgoDox EZ](/keyboards/ergodox_ez/)
-* [Clueboard](/keyboards/clueboard/)
-* [Cluepad](/keyboards/clueboard/17/)
-* [Atreus](/keyboards/atreus/)
-
-The project also includes community support for [lots of other keyboards](/keyboards/).
-
-## Maintainers
-
-QMK is developed and maintained by Jack Humbert of OLKB with contributions from the community, and of course, [Hasu](https://github.com/tmk). The OLKB product firmwares are maintained by [Jack Humbert](https://github.com/jackhumbert), the Ergodox EZ by [ZSA Technology Labs](https://github.com/zsa), the Clueboard by [Zach White](https://github.com/skullydazed), and the Atreus by [Phil Hagelberg](https://github.com/technomancy).
-
-## Official Website
-
-[qmk.fm](https://qmk.fm) is the official website of QMK, where you can find links to this page, the documentation, and the keyboards supported by QMK.
+This project is licensed under GPL-2.0. See [LICENSE](LICENSE) for details.
