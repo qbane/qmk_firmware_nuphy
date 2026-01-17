@@ -57,6 +57,53 @@ The following keys are unnamed as they are QMK key combinations. They will show 
 This firmware is built and tested against NuPhy's RF firmware `v1.0.3`. Refer to the [RF Firmware folder](rf_firmware) if you want to get the update.
 The experience you get with the firmware may vary from mine and is dependent on various external factors.
 
+## Tap Dance Keymaps
+
+Two keymaps with **Tap Dance** support are available:
+
+### Option 1: VIAL (Recommended) - GUI Configuration
+
+The `keymaps/vial/` keymap uses **VIAL** instead of VIA, which supports **full GUI configuration** of Tap Dance!
+
+**Advantages:**
+- Configure Tap Dance directly in VIAL GUI - no code changes needed!
+- Also supports Combos and Key Overrides via GUI
+- No JSON upload required
+- Works offline
+
+**Build:**
+```bash
+make nuphy/air75_v2/ansi:vial
+```
+
+**Usage:**
+1. Download VIAL from https://get.vial.today
+2. Flash the firmware
+3. Open VIAL, unlock keyboard (hold ESC + Enter)
+4. Go to "Tap Dance" tab and configure!
+
+See the [vial keymap readme](keymaps/vial/readme.md) for full documentation.
+
+### Option 2: tap_dance - Hardcoded Configuration
+
+The `keymaps/tap_dance/` keymap has Tap Dance hardcoded in firmware. Use this if you prefer code-based configuration or don't want VIAL.
+
+**Build:**
+```bash
+make nuphy/air75_v2/ansi:tap_dance
+```
+
+See the [tap_dance keymap readme](keymaps/tap_dance/readme.md) for full documentation.
+
+### Tap Dance Features (both keymaps)
+
+- **ESC**: Tap for Escape, double tap for Caps Lock
+- **Shift keys**: Hold for Shift, double tap for Caps Lock
+- **Symbol keys**: Single tap for base symbol, double tap for shifted symbol
+  - `` ` `` / `~`, `'` / `"`, `[` / `{`, `]` / `}`, etc.
+- **Copy/Paste/Cut**: Single key for copy (tap), paste (double tap), cut (triple tap)
+- **Undo/Redo**: Single key for undo (tap), redo (double tap)
+
 ## Author
 
 [@jincao1](https://github.com/jincao1)
